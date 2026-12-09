@@ -1,4 +1,4 @@
-# Fixed-point FPGA NLMS motion-artifact cancellation for PPG heart-rate estimation
+﻿# Fixed-point FPGA NLMS motion-artifact cancellation for PPG heart-rate estimation
 
 **Author:** Atick Hassan Nabil, Chittagong University of Engineering and Technology (CUET).
 
@@ -25,7 +25,7 @@ L is the number of taps per accelerometer axis (3L taps in total). Weight-satura
 
 | Design | LOSO mean | LOSO median | DATA mean | TEST mean | max abs weight (worst over mu grid) | signed weight bits needed |
 |---|---|---|---|---|---|---|
-| float NLMS (reference, eps_reg = 0.03) | 2.10 | 1.67 | 1.59 | 2.71 | – | – |
+| float NLMS (reference, eps_reg = 0.03) | 2.10 | 1.67 | 1.59 | 2.71 | â€“ | â€“ |
 | shift-NLMS, B=6, L=32 | 4.77 | 1.78 | 5.33 | 4.10 | 6,401 | 14 |
 | **shift-NLMS, B=8, L=32** | **2.17** | **1.74** | 1.61 | 2.85 | 22,151 | 16 |
 | shift-NLMS, B=10, L=32 | 2.11 | 1.68 | 1.59 | 2.73 | 112,744 | 18 |
@@ -147,7 +147,7 @@ Requirements: Git, Icarus Verilog >= 12 (`iverilog`, `vvp` on `PATH`), MATLAB R2
 Vivado 2026.1 for the hardware step (other versions should work but give slightly different numbers), Python 3 with matplotlib for the figure.
 
 ```powershell
-git clone <this-repository-url> nlms-ppg-fpga
+git clone https://github.com/atick69/nlms-ppg-fpga.git nlms-ppg-fpga
 cd nlms-ppg-fpga
 New-Item -ItemType Directory -Force build | Out-Null
 ```
