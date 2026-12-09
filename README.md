@@ -1,4 +1,8 @@
-﻿# Fixed-point FPGA NLMS motion-artifact cancellation for PPG heart-rate estimation
+doi: 10.5281/zenodo.25018018
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25018018.svg)](https://doi.org/10.5281/zenodo.25018018)
+ 
+ # Fixed-point FPGA NLMS motion-artifact cancellation for PPG heart-rate estimation
 
 **Author:** Atick Hassan Nabil, Chittagong University of Engineering and Technology (CUET).
 
