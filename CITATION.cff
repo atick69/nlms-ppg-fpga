@@ -1,9 +1,9 @@
-doi: 10.5281/zenodo.25018018
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below, and cite the IEEE SPC 2015 dataset (Zhang, Pi, Liu, IEEE TBME 62(2), 2015)."
 title: "Fixed-point FPGA NLMS and sign-sign LMS motion-artifact cancellation for PPG heart-rate estimation"
 type: software
-version: 1.0.0
+version: 1.0.1
+doi: 10.5281/zenodo.25018018
 license: MIT
 authors:
   - given-names: "Atick Hassan"
