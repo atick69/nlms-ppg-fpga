@@ -1,5 +1,3 @@
-
-
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25018018.svg)](https://doi.org/10.5281/zenodo.25018018)
  
  # Fixed-point FPGA NLMS motion-artifact cancellation for PPG heart-rate estimation
@@ -12,7 +10,7 @@ IEEE Signal Processing Cup 2015 (SPC 2015) recordings and for FPGA cost on an Ar
 
 **Main finding.** At 8-bit data / 19-bit weights / 32 taps per accelerometer axis, sign-sign LMS matches shift-NLMS accuracy on this
 dataset (paired difference +0.00 bpm, 95 % CI [-0.07, +0.10]) with 33 % fewer LUTs (499 vs 750) and 37 % fewer logic LUTs.
-The contribution is filter cost, not heart-rate accuracy (about 2.2 bpm LOSO mean absolute error, which is not competitive with the best published methods).
+The contribution is filter cost, not heart-rate accuracy: the LOSO mean absolute error is 2.16-2.17 bpm over all 22 recordings and 1.61 bpm on the 12 training recordings (DATA_01..12), which is below the 2.34 bpm that TROIKA reports on the same 12 recordings but above the roughly 1.3 bpm of later methods (see section 1.1.1; the systems differ).
 
 Status: Stage A (filter study). The band-pass front end, the heart-rate tracker and the accuracy evaluation run in MATLAB;
 only the adaptive filter is in RTL. There is no on-board test.
@@ -29,7 +27,7 @@ L is the number of taps per accelerometer axis (3L taps in total). Weight-satura
 
 | Design | LOSO mean | LOSO median | DATA mean | TEST mean | max abs weight (worst over mu grid) | signed weight bits needed |
 |---|---|---|---|---|---|---|
-| float NLMS (reference, eps_reg = 0.03) | 2.10 | 1.67 | 1.59 | 2.71 | â€“ | â€“ |
+| float NLMS (reference, eps_reg = 0.03) | 2.10 | 1.67 | 1.59 | 2.71 | - | - |
 | shift-NLMS, B=6, L=32 | 4.77 | 1.78 | 5.33 | 4.10 | 6,401 | 14 |
 | **shift-NLMS, B=8, L=32** | **2.17** | **1.74** | 1.61 | 2.85 | 22,151 | 16 |
 | shift-NLMS, B=10, L=32 | 2.11 | 1.68 | 1.59 | 2.73 | 112,744 | 18 |
@@ -47,6 +45,24 @@ Source: `results/stageA_results.csv` (columns `loso_mean`, `loso_med`, `loso_dat
 
 Quantisation-only comparison (SNR of the filter output of width B against B = 20, same algorithm, median over 22 recordings, from `results/stageA_results.mat`):
 B=6: 2.7 dB, B=8: 10.6, B=10: 14.1, B=12: 16.1, B=14: 19.8, B=16: 32.4. This measures the deviation of the adaptive trajectories, not only rounding noise.
+
+### 1.1.1 Context from the literature (not a head-to-head comparison)
+
+The TROIKA paper (cited in section 7) reports an average absolute error (AAE) of 2.34 bpm on 12 subjects, i.e. the SPC 2015 training recordings DATA_01..12.
+The error definition (mean absolute difference to the reference heart rate) and the windowing (8 s windows, 2 s shift) are the same as here. The matching number is therefore the DATA column of the table above, not the all-recording mean.
+
+| System | AAE on DATA_01..12 (bpm) |
+|---|---|
+| TROIKA (Zhang, Pi, Liu 2015, as reported in the paper) | 2.34 |
+| This work, sign-sign LMS, B=8, L=32 (nested LOSO) | 1.61 |
+| This work, shift-NLMS, B=8, L=32 (nested LOSO) | 1.61 |
+
+Read this with care:
+
+- The systems are different. TROIKA is a complete method (signal decomposition, sparse spectrum reconstruction, peak tracking). Here an adaptive filter feeds a simple offline, non-causal Viterbi tracker. The table does not show that this filter beats TROIKA's method.
+- TROIKA's parameters were tuned on these 12 recordings. Here step size, `lam` and taps are chosen inside nested LOSO folds, but the scaling constants use all files and the grids were widened after earlier runs (section 6).
+- Later methods report lower error on the same 12 recordings (about 1.3 bpm, e.g. JOSS). The 10 TEST recordings are harder here (TEST mean 2.82-2.85 bpm), and the all-recording mean (2.16-2.17 bpm) is dominated by a few tracker lock failures (section 1.2).
+- No independent dataset was used, and the TROIKA number is quoted from its paper, not re-run.
 
 ### 1.2 Paired comparison against shift-NLMS B=8 (subject level)
 
@@ -241,7 +257,7 @@ For the sign core the `p==0&e!=0` coverage counter in `tb_stress2` is not meanin
 
 - Step size, `lam` and tap count are selected inside the LOSO folds, but the data-scaling constants use all files (no labels, but the held-out subject is in the percentile), the grid ranges were widened after seeing earlier runs, and `eps_reg` of the float baseline was chosen on all files. Earlier non-nested numbers were only slightly more optimistic at B = 8 (pooled 2.10 vs nested 2.17), but much more at B = 6 and B = 20.
 - The tracker is offline and non-causal; only the NLMS stage is hardware. The band-pass filter and scaling are not in RTL.
-- Accuracy is modest (LOSO mean about 2.2 bpm) and not competitive with the best published methods. No claim of novelty is made.
+- Accuracy is modest: LOSO mean about 2.2 bpm over 22 recordings, 1.61 bpm on the 12 DATA recordings (below TROIKA's reported 2.34 bpm on the same set, above the roughly 1.3 bpm of later methods; the systems differ, see section 1.1.1). No claim of novelty is made.
 - Only the 22 recordings of SPC 2015 were used; no independent dataset. Subject-level tests have n = 20.
 - Sign-sign accuracy was evaluated only at B = 8, L = 32.
 - Hardware numbers: one device, out-of-context (no I/O), clock-only constraint, vector-less power, one run per point. Fmax is an estimate from the WNS of a 100 MHz-target run, not a closed-timing result.
