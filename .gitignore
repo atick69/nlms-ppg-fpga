@@ -1,0 +1,45 @@
+# --- simulation outputs (README commands write to build/) ---
+build/
+*.vvp
+*.vcd
+
+# --- Vivado ---
+*.dcp
+*.jou
+*.log
+*.str
+vivado_run/
+.Xil/
+*.backup.*
+
+# --- MATLAB / Octave ---
+*.asv
+*.m~
+*.mat
+# canonical sweep output (per-file errors + scale constants; needed by matlab/gen_vectors_sign_sign.m)
+!results/stageA_results.mat
+
+# --- IEEE SPC 2015 dataset (download separately; see README) ---
+dataset/
+
+# --- real-data test vectors derived from the IEEE SPC 2015 data ---
+# Generate locally with the MATLAB scripts; not redistributed until the dataset licence is confirmed.
+# (The synthetic stress vectors in these folders ARE tracked.)
+test_vectors/d_int.txt
+test_vectors/X_int.txt
+test_vectors/e_int_expected.txt
+test_vectors/y_quant.txt
+test_vectors/p_val.txt
+test_vectors/shift_amount.txt
+test_vectors/weight_snapshots_ch1.txt
+test_vectors/weight_snapshots_ch2.txt
+test_vectors_sign/d_int.txt
+test_vectors_sign/X_int.txt
+test_vectors_sign/e_int_expected.txt
+test_vectors_sign/y_quant.txt
+test_vectors_sign/weight_snapshots_ch1.txt
+test_vectors_sign/weight_snapshots_ch2.txt
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db

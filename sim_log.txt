@@ -1,0 +1,40 @@
+=== shift real data ===
+Loaded 37937 samples (STRESS=0)
+-----------------------------------------------
+Samples: 37937   weight-clip events (RTL): 0
+SUCCESS: Hardware matched MATLAB bit-for-bit!
+tb/tb_nlms_shift_core.v:224: $finish called at 147576890000 (1ps)
+=== shift stress ===
+Loaded 300 samples (STRESS=1)
+-----------------------------------------------
+Samples: 300   weight-clip events (RTL): 200
+Saturated ch1 weights at end: 64
+SUCCESS: Hardware matched MATLAB bit-for-bit!
+tb/tb_nlms_shift_core.v:224: $finish called at 1169920000 (1ps)
+=== sign real data ===
+Loaded 37937 samples (STRESS=0)
+-----------------------------------------------
+Samples: 37937   weight-clip events (RTL): 0
+SUCCESS: Hardware matched MATLAB bit-for-bit!
+tb/tb_nlms_sign_core.v:193: $finish called at 147576890000 (1ps)
+=== sign stress ===
+Loaded 300 samples (STRESS=1)
+-----------------------------------------------
+Samples: 300   weight-clip events (RTL): 200
+Saturated ch1 weights at end: 64
+SUCCESS: Hardware matched MATLAB bit-for-bit!
+tb/tb_nlms_sign_core.v:193: $finish called at 1169920000 (1ps)
+=== stress2 shift ===
+Loaded 550 samples, 2 segments (test_vectors_stress2/shift)
+-----------------------------------------------
+Samples 550 | wclip_cnt (RTL) 220 | weights at +max 32, at -max 32 (segment ends)
+Coverage: e=+127 111, e=-128 110, x==0&e!=0 40, e==0&x!=0 5, p==0&e!=0 40
+SUCCESS: matched MATLAB bit-for-bit and all coverage requirements met
+tb/tb_stress2.v:210: $finish called at 2145300000 (1ps)
+=== stress2 sign ===
+Loaded 550 samples, 2 segments (test_vectors_stress2/sign)
+-----------------------------------------------
+Samples 550 | wclip_cnt (RTL) 220 | weights at +max 32, at -max 32 (segment ends)
+Coverage: e=+127 111, e=-128 110, x==0&e!=0 40, e==0&x!=0 5, p==0&e!=0 550
+SUCCESS: matched MATLAB bit-for-bit and all coverage requirements met
+tb/tb_stress2.v:210: $finish called at 2145300000 (1ps)
